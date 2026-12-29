@@ -124,9 +124,9 @@ class MainActivity : Activity() {
 
         // Row 1: Power / Source Cycle / Mute
         root.addView(row(
-            actionButton("⏻  전원", "#DC2626", "#FFFFFF", "#EF4444", IrCodes.POWER, heightDp = 70, textSizeSp = 16f),
-            actionButton("소스 전환\n(순환)", "#2563EB", "#FFFFFF", "#3B82F6", IrCodes.SOURCE, heightDp = 70, textSizeSp = 15f),
-            actionButton("음소거", "#1E2533", "#E2E8F0", "#334155", IrCodes.MUTE, heightDp = 70, textSizeSp = 15f)
+            actionButton("전원", "#DC2626", "#FFFFFF", "#EF4444", IrCodes.POWER, heightDp = 72, textSizeSp = 16f),
+            actionButton("소스 전환\n(순환)", "#2563EB", "#FFFFFF", "#3B82F6", IrCodes.SOURCE, heightDp = 72, textSizeSp = 14f),
+            actionButton("음소거", "#1E2533", "#E2E8F0", "#334155", IrCodes.MUTE, heightDp = 72, textSizeSp = 15f)
         ))
 
         // Section: Direct Input Jump
@@ -189,12 +189,15 @@ class MainActivity : Activity() {
 
     private fun row(vararg views: View): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        isBaselineAligned = false
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { bottomMargin = dp(10) }
         views.forEachIndexed { idx, v ->
-            val lp = LinearLayout.LayoutParams(0, v.layoutParams.height, 1f).apply {
+            val h = v.layoutParams?.height ?: LinearLayout.LayoutParams.WRAP_CONTENT
+            val lp = LinearLayout.LayoutParams(0, h, 1f).apply {
                 if (idx > 0) leftMargin = dp(8)
             }
             addView(v, lp)
@@ -223,7 +226,10 @@ class MainActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             background = ripple
+            includeFontPadding = false
+            setPadding(dp(4), dp(4), dp(4), dp(4))
             setLineSpacing(dp(2).toFloat(), 1f)
+            minHeight = dp(heightDp)
             isClickable = true
             isFocusable = true
             layoutParams = LinearLayout.LayoutParams(
